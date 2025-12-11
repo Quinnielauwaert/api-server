@@ -19,7 +19,6 @@ limiter = Limiter(
     default_limits=["100 per minute"],
     storage_uri="memory://"
 )
-)
 
 def parse_iso_dt(s: str):
     return date_parser.isoparse(s)
