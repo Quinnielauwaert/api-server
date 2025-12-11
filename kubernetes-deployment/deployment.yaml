@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bitcoin-metrics-api
+  labels:
+    app: bitcoin-metrics-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bitcoin-metrics-api
+  template:
+    metadata:
+      labels:
+        app: bitcoin-metrics-api
+    spec:
+      imagePullSecrets:                # Include this only if your repo is private
+        - name: dockerhub-cred
+      containers:
+      - name: api
+        image: quintenlauwaert7/bitcoind-client:api-server
+        imagePullPolicy: Always
+        ports:
+          - containerPort: 8000
+        env:
+          - name: ENVIRONMENT
+            value: "production"
+          - name: CLICKHOUSE_HOST
+            value: "clickhouse.clickhouse.svc.cluster.local"
+          - name: CLICKHOUSE_PORT
+            value: "8123"
+          - name: CLICKHOUSE_USER
+            value: "default"
+          - name: CLICKHOUSE_PASSWORD
+            value: ""                 # Or use a secret later
+          - name: CLICKHOUSE_SECURE
+            value: "false"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bitcoin-metrics-api
+spec:
+  selector:
+    app: bitcoin-metrics-api
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+      nodePort: 30080
+  type: NodePort

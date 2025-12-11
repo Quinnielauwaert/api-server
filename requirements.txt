@@ -1,0 +1,5 @@
+flask
+clickhouse-connect
+python-dateutil
+flask-limiter
+flask-cors

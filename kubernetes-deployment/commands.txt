@@ -1,0 +1,5 @@
+docker build -t bitcoind-client:api-server ~/BlockchainParser/bitcoin-metrics-api/
+
+sudo docker tag bitcoind-client:api-server quintenlauwaert7/bitcoind-client:api-server
+
+sudo docker push quintenlauwaert7/bitcoind-client:api-server
